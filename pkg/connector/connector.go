@@ -935,12 +935,13 @@ func (hn *HospitableNetworkAPI) buildChatInfoForReservation(ctx context.Context,
 			Msg("Using platform-based property name due to empty property ID")
 	}
 	
-	// Get actual guest name from recent messages
-	guestName := hn.getGuestNameFromReservation(ctx, res)
+	// Get actual guest name and avatar from recent messages
+	guestName, guestAvatarURL := hn.getGuestInfoFromReservation(ctx, res)
 	hn.br.Log.Info().
 		Str("reservation_id", res.ID).
 		Str("guest_name", guestName).
-		Msg("Retrieved guest name for reservation")
+		Str("avatar_url", guestAvatarURL).
+		Msg("Retrieved guest info for reservation")
 	
 	// Format stay dates
 	stayDates := hn.formatStayDates(res.ArrivalDate, res.DepartureDate)
@@ -949,7 +950,7 @@ func (hn *HospitableNetworkAPI) buildChatInfoForReservation(ctx context.Context,
 	roomName := fmt.Sprintf("(%s) - %s - %s", propertyName, guestName, stayDates)
 
 	// Update ghost metadata with proper name and avatar
-	go hn.updateGhostMetadata(ctx, res.ID, guestName, "")
+	go hn.updateGhostMetadata(ctx, res.ID, guestName, guestAvatarURL)
 	
 	// Set room type to DM
 	roomType := database.RoomTypeDM
@@ -981,7 +982,7 @@ func (hn *HospitableNetworkAPI) buildChatInfoForReservation(ctx context.Context,
 					PowerLevel: ptr.Ptr(0), // Guest has no special power
 					UserInfo: &bridgev2.UserInfo{
 						Name: &guestName,
-						// Avatar will be set by updateGhostMetadata if available
+						Avatar: hn.createAvatarFromURL(guestAvatarURL),
 					},
 				},
 			},
@@ -1768,24 +1769,24 @@ func (hn *HospitableNetworkAPI) getPropertyName(ctx context.Context, propertyID 
 	return targetName
 }
 
-// getGuestNameFromReservation gets the actual guest name from messages
-func (hn *HospitableNetworkAPI) getGuestNameFromReservation(ctx context.Context, res *hospitable.Reservation) string {
+// getGuestInfoFromReservation gets the actual guest name and avatar URL from messages
+func (hn *HospitableNetworkAPI) getGuestInfoFromReservation(ctx context.Context, res *hospitable.Reservation) (string, string) {
 	// Try to get recent messages to extract guest name
 	messages, err := hn.client.Messages.List(ctx, res.ID, &hospitable.MessageListOptions{
 		PerPage:   10, // Just need a few recent messages
 		Direction: "desc", // Most recent first
 	})
 	if err != nil {
-		hn.br.Log.Debug().Err(err).Str("reservation_id", res.ID).Msg("Failed to fetch messages for guest name")
-		return fmt.Sprintf("Guest (%s)", res.Platform)
+		hn.br.Log.Debug().Err(err).Str("reservation_id", res.ID).Msg("Failed to fetch messages for guest info")
+		return fmt.Sprintf("Guest (%s)", res.Platform), ""
 	}
 	
 	hn.br.Log.Debug().
 		Str("reservation_id", res.ID).
 		Int("message_count", len(messages.Data)).
-		Msg("Looking for guest name in messages")
+		Msg("Looking for guest info in messages")
 	
-	// Look for guest messages to get the sender name
+	// Look for guest messages to get the sender name and avatar
 	for _, msg := range messages.Data {
 		hn.br.Log.Debug().
 			Str("reservation_id", res.ID).
@@ -1793,23 +1794,41 @@ func (hn *HospitableNetworkAPI) getGuestNameFromReservation(ctx context.Context,
 			Str("sender_role", msg.SenderRole).
 			Str("sender_full_name", msg.Sender.FullName).
 			Str("sender_first_name", msg.Sender.FirstName).
-			Msg("Checking message for guest name")
+			Msg("Checking message for guest info")
 			
 		if (msg.SenderType == "guest" || msg.SenderRole == "guest") && msg.Sender.FullName != "" {
+			var avatarURL string
+			// Get thumbnail or picture URL if available
+			if msg.Sender.ThumbnailURL != nil && *msg.Sender.ThumbnailURL != "" {
+				avatarURL = *msg.Sender.ThumbnailURL
+			} else if msg.Sender.PictureURL != nil && *msg.Sender.PictureURL != "" {
+				avatarURL = *msg.Sender.PictureURL
+			}
+			
 			hn.br.Log.Info().
 				Str("reservation_id", res.ID).
 				Str("guest_name", msg.Sender.FullName).
-				Msg("Found guest name from messages")
-			return msg.Sender.FullName
+				Str("avatar_url", avatarURL).
+				Msg("Found guest info from messages")
+			return msg.Sender.FullName, avatarURL
 		}
 		
 		// Also try first name if full name is empty
 		if (msg.SenderType == "guest" || msg.SenderRole == "guest") && msg.Sender.FirstName != "" {
+			var avatarURL string
+			// Get thumbnail or picture URL if available
+			if msg.Sender.ThumbnailURL != nil && *msg.Sender.ThumbnailURL != "" {
+				avatarURL = *msg.Sender.ThumbnailURL
+			} else if msg.Sender.PictureURL != nil && *msg.Sender.PictureURL != "" {
+				avatarURL = *msg.Sender.PictureURL
+			}
+			
 			hn.br.Log.Info().
 				Str("reservation_id", res.ID).
 				Str("guest_name", msg.Sender.FirstName).
-				Msg("Found guest first name from messages")
-			return msg.Sender.FirstName
+				Str("avatar_url", avatarURL).
+				Msg("Found guest info from messages (first name)")
+			return msg.Sender.FirstName, avatarURL
 		}
 	}
 	
@@ -1819,5 +1838,30 @@ func (hn *HospitableNetworkAPI) getGuestNameFromReservation(ctx context.Context,
 		Str("reservation_id", res.ID).
 		Str("fallback_name", fallbackName).
 		Msg("Using fallback guest name")
-	return fallbackName
+	return fallbackName, ""
+}
+
+// createAvatarFromURL creates a bridgev2.Avatar from a URL, or returns nil if URL is empty
+func (hn *HospitableNetworkAPI) createAvatarFromURL(avatarURL string) *bridgev2.Avatar {
+	if avatarURL == "" {
+		return nil
+	}
+	
+	return &bridgev2.Avatar{
+		ID: networkid.AvatarID(avatarURL),
+		Get: func(ctx context.Context) ([]byte, error) {
+			// Download avatar from URL
+			resp, err := http.Get(avatarURL)
+			if err != nil {
+				return nil, err
+			}
+			defer resp.Body.Close()
+			
+			if resp.StatusCode != http.StatusOK {
+				return nil, fmt.Errorf("failed to download avatar: HTTP %d", resp.StatusCode)
+			}
+			
+			return io.ReadAll(resp.Body)
+		},
+	}
 }
