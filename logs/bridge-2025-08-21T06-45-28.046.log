@@ -1,0 +1,61 @@
+{"level":"info","name":"mautrix-hospitable","version":"0.1.0+dev.unknown","built_at":"0001-01-01T00:00:00Z","go_version":"go1.24.6","time":"2025-08-20T23:43:04.43719315-07:00","message":"Initializing bridge"}
+{"level":"warn","time":"2025-08-20T23:43:04.437662783-07:00","message":"Bridge built without end-to-bridge encryption, but encryption is enabled in config"}
+{"level":"info","time":"2025-08-20T23:43:04.437887362-07:00","message":"Starting bridge"}
+{"level":"info","db_section":"main","current_version":22,"oldest_compatible_version":9,"latest_known_version":22,"time":"2025-08-20T23:43:04.438470859-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-20T23:43:04.438498648-07:00","message":"Starting Matrix connector"}
+{"level":"info","db_section":"matrix_state","current_version":9,"oldest_compatible_version":3,"latest_known_version":9,"time":"2025-08-20T23:43:04.438598723-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-20T23:43:05.19690264-07:00","message":"Starting network connector"}
+{"level":"info","time":"2025-08-20T23:43:05.197012428-07:00","message":"Starting Hospitable connector"}
+{"level":"info","time":"2025-08-20T23:43:05.197133141-07:00","message":"Custom command handlers ENABLED"}
+{"level":"info","address":":8080","webhook_url":"http://localhost:8080/webhook","health_url":"http://localhost:8080/health","time":"2025-08-20T23:43:05.197206743-07:00","message":"Starting separate HTTP server for webhooks"}
+{"level":"info","interval_duration":30000,"time":"2025-08-20T23:43:05.19718104-07:00","message":"Starting websocket pinger"}
+{"level":"info","user_id":"@keithah:beeper.com","time":"2025-08-20T23:43:05.199463083-07:00","message":"Loading user"}
+{"level":"info","id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:43:05.199870434-07:00","message":"Starting user login"}
+{"level":"info","user_login":"hospitable_eyJ0eXAi","time":"2025-08-20T23:43:05.199912828-07:00","message":"Connecting to Hospitable"}
+{"level":"info","time":"2025-08-20T23:43:05.19994083-07:00","message":"Bridge started"}
+{"level":"info","user_login":"hospitable_eyJ0eXAi","time":"2025-08-20T23:43:05.199961164-07:00","message":"Starting initial sync"}
+{"level":"info","component":"backfill queue","batch_delay":"20s","time":"2025-08-20T23:43:05.200042925-07:00","message":"Backfill queue starting"}
+{"level":"info","reservation_count":43,"time":"2025-08-20T23:43:06.004459782-07:00","message":"Discovered active reservations"}
+{"level":"warn","time":"2025-08-20T23:43:06.011555356-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.011730461-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.011884348-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.011955689-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.012067277-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.01220019-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.012273086-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.01238341-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.012551948-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.01264349-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.012828314-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.012883507-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.013021778-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.013140521-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.013254489-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.013804858-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:06.013993462-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"info","total_reservations":43,"active_conversations":18,"time":"2025-08-20T23:43:06.014065409-07:00","message":"Filtered reservations with recent activity"}
+{"level":"warn","time":"2025-08-20T23:43:06.014092595-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"info","admin_user":"@keithah:beeper.com","time":"2025-08-20T23:43:10.19910191-07:00","message":"Sending startup notification to admin"}
+{"level":"info","admin_user":"@keithah:beeper.com","room_id":"!B6VaC0I5z8pRrErhLbyW:beeper.local","time":"2025-08-20T23:43:10.430313229-07:00","message":"Startup notification sent successfully"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:43:36.762035256-07:00","message":"Triggering sync for login"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:43:36.762122486-07:00","message":"Starting reservation discovery"}
+{"level":"info","reservation_count":43,"time":"2025-08-20T23:43:37.343893774-07:00","message":"Discovered active reservations"}
+{"level":"info","total_reservations":43,"active_conversations":18,"time":"2025-08-20T23:43:37.344068855-07:00","message":"Filtered reservations with recent activity"}
+{"level":"warn","time":"2025-08-20T23:43:37.344112762-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344165853-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344257553-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344264859-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344171103-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344273907-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344263438-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344437091-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.34444899-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344791864-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344853735-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344466976-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.345139486-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.345049186-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.344170601-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.34516272-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.345228165-07:00","message":"getPropertyName called with empty propertyID"}
+{"level":"warn","time":"2025-08-20T23:43:37.345231914-07:00","message":"getPropertyName called with empty propertyID"}

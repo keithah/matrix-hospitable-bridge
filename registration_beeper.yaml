@@ -1,0 +1,11 @@
+id: 7ed9c518-4543-48cb-b3da-00ca7f0e7729
+url: websocket
+as_token: hua_HwjW3CMnVjlJawMucRNmbcDaLjIjgMbpqhZK4mO2d5o6IvX3xIWh8_SOG6L1
+hs_token: huh_fvVJ0Oiy7Gk5Ewvrn66M8o87TMMVPWiLSv8o6Jt1oVezATAc5FK3R_jW6zK3
+sender_localpart: sh-hospitablebot
+rate_limited: false
+namespaces:
+    users:
+        - regex: '@sh-hospitable_.+:beeper\.local'
+          exclusive: true
+receive_ephemeral: true

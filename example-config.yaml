@@ -1,0 +1,12 @@
+# This is an example configuration for matrix-hospitable-bridge
+# Use this with bbctl to generate a proper config
+
+# Bridge info for bbctl
+id: sh-hospitable
+url: https://github.com/keithah/matrix-hospitable-bridge
+description: A Matrix bridge for Hospitable property management system
+version: 0.1.0
+
+# Default configuration
+hospitable_api_url: https://api.hospitable.com/v2
+admin_user: "@keithah:beeper.com"

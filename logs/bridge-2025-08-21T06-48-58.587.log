@@ -1,0 +1,35 @@
+{"level":"info","name":"mautrix-hospitable","version":"0.1.0+dev.unknown","built_at":"0001-01-01T00:00:00Z","go_version":"go1.24.6","time":"2025-08-20T23:46:57.07319994-07:00","message":"Initializing bridge"}
+{"level":"warn","time":"2025-08-20T23:46:57.073978885-07:00","message":"Bridge built without end-to-bridge encryption, but encryption is enabled in config"}
+{"level":"info","time":"2025-08-20T23:46:57.07402646-07:00","message":"Starting bridge"}
+{"level":"info","db_section":"main","current_version":22,"oldest_compatible_version":9,"latest_known_version":22,"time":"2025-08-20T23:46:57.075375132-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-20T23:46:57.075417885-07:00","message":"Starting Matrix connector"}
+{"level":"info","db_section":"matrix_state","current_version":9,"oldest_compatible_version":3,"latest_known_version":9,"time":"2025-08-20T23:46:57.075556755-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-20T23:46:57.790515365-07:00","message":"Starting network connector"}
+{"level":"info","time":"2025-08-20T23:46:57.790591665-07:00","message":"Starting Hospitable connector"}
+{"level":"info","interval_duration":30000,"time":"2025-08-20T23:46:57.790547158-07:00","message":"Starting websocket pinger"}
+{"level":"info","time":"2025-08-20T23:46:57.79064228-07:00","message":"Custom command handlers ENABLED"}
+{"level":"info","address":":8080","webhook_url":"http://localhost:8080/webhook","health_url":"http://localhost:8080/health","time":"2025-08-20T23:46:57.790701219-07:00","message":"Starting separate HTTP server for webhooks"}
+{"level":"info","user_id":"@keithah:beeper.com","time":"2025-08-20T23:46:57.791381882-07:00","message":"Loading user"}
+{"level":"info","id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:46:57.791510809-07:00","message":"Starting user login"}
+{"level":"info","user_login":"hospitable_eyJ0eXAi","time":"2025-08-20T23:46:57.791527689-07:00","message":"Connecting to Hospitable"}
+{"level":"info","time":"2025-08-20T23:46:57.791544711-07:00","message":"Bridge started"}
+{"level":"info","user_login":"hospitable_eyJ0eXAi","time":"2025-08-20T23:46:57.791572464-07:00","message":"Starting initial sync"}
+{"level":"info","component":"backfill queue","batch_delay":"20s","time":"2025-08-20T23:46:57.791654457-07:00","message":"Backfill queue starting"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:46:58.106184066-07:00","message":"Triggering sync for login"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:46:58.106233104-07:00","message":"Starting reservation discovery"}
+{"level":"info","reservation_count":43,"time":"2025-08-20T23:46:58.490590681-07:00","message":"Discovered active reservations"}
+{"level":"info","reservation_count":43,"time":"2025-08-20T23:46:58.630116659-07:00","message":"Discovered active reservations"}
+{"level":"info","total_reservations":43,"active_conversations":18,"time":"2025-08-20T23:47:00.403153908-07:00","message":"Filtered reservations with recent activity"}
+{"level":"info","total_reservations":43,"active_conversations":18,"time":"2025-08-20T23:47:00.507826225-07:00","message":"Filtered reservations with recent activity"}
+{"level":"info","admin_user":"@keithah:beeper.com","time":"2025-08-20T23:47:02.790845152-07:00","message":"Sending startup notification to admin"}
+{"level":"info","admin_user":"@keithah:beeper.com","room_id":"!B6VaC0I5z8pRrErhLbyW:beeper.local","time":"2025-08-20T23:47:03.00657326-07:00","message":"Startup notification sent successfully"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:47:13.626989411-07:00","message":"Triggering sync for login"}
+{"level":"info","login_id":"hospitable_eyJ0eXAi","time":"2025-08-20T23:47:13.627043565-07:00","message":"Starting reservation discovery"}
+{"level":"info","reservation_count":43,"time":"2025-08-20T23:47:14.311904203-07:00","message":"Discovered active reservations"}
+{"level":"info","total_reservations":43,"active_conversations":18,"time":"2025-08-20T23:47:14.31203381-07:00","message":"Filtered reservations with recent activity"}
+{"level":"info","time":"2025-08-20T23:48:48.407976694-07:00","message":"Interrupt signal received from OS"}
+{"level":"info","time":"2025-08-20T23:48:48.40807409-07:00","message":"Shutting down bridge"}
+{"level":"info","user_login":"hospitable_eyJ0eXAi","time":"2025-08-20T23:48:48.408111528-07:00","message":"Disconnecting from Hospitable"}
+{"level":"info","component":"backfill queue","time":"2025-08-20T23:48:48.408108757-07:00","message":"Stopping backfill queue"}
+{"level":"info","time":"2025-08-20T23:48:48.408117731-07:00","message":"Stopping websocket pinger"}
+{"level":"info","time":"2025-08-20T23:48:48.623544366-07:00","message":"Shutdown complete"}

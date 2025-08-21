@@ -1,0 +1,14 @@
+{"level":"info","name":"mautrix-hospitable","version":"0.1.0+dev.unknown","built_at":"0001-01-01T00:00:00Z","go_version":"go1.24.6","time":"2025-08-21T09:44:49.991627318-07:00","message":"Initializing bridge"}
+{"level":"warn","time":"2025-08-21T09:44:49.992290905-07:00","message":"Bridge built without end-to-bridge encryption, but encryption is enabled in config"}
+{"level":"info","time":"2025-08-21T09:44:49.992322279-07:00","message":"Starting bridge"}
+{"level":"info","db_section":"main","current_version":22,"oldest_compatible_version":9,"latest_known_version":22,"time":"2025-08-21T09:44:49.993045485-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-21T09:44:49.993080397-07:00","message":"Starting Matrix connector"}
+{"level":"info","db_section":"matrix_state","current_version":9,"oldest_compatible_version":3,"latest_known_version":9,"time":"2025-08-21T09:44:49.993178174-07:00","message":"Database is up to date"}
+{"level":"info","time":"2025-08-21T09:44:50.829340158-07:00","message":"Starting network connector"}
+{"level":"info","time":"2025-08-21T09:44:50.829403983-07:00","message":"Starting Hospitable connector"}
+{"level":"info","time":"2025-08-21T09:44:50.829451498-07:00","message":"Custom command handlers ENABLED"}
+{"level":"info","interval_duration":30000,"time":"2025-08-21T09:44:50.829423881-07:00","message":"Starting websocket pinger"}
+{"level":"info","address":":8080","webhook_url":"http://localhost:8080/webhook","health_url":"http://localhost:8080/health","time":"2025-08-21T09:44:50.829487426-07:00","message":"Starting separate HTTP server for webhooks"}
+{"level":"info","time":"2025-08-21T09:44:50.830186605-07:00","message":"No user logins found"}
+{"level":"info","time":"2025-08-21T09:44:50.830322867-07:00","message":"Bridge started"}
+{"level":"info","component":"backfill queue","batch_delay":"20s","time":"2025-08-21T09:44:50.83041662-07:00","message":"Backfill queue starting"}

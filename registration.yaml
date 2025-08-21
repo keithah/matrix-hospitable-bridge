@@ -1,0 +1,14 @@
+id: sh-hospitable
+url: http://localhost:29338
+as_token: OOMvemVT1RifGJYT0YvTXqw5V9XmUnjRiZaZ4lviGlR6O2eg0mdtOkl8iTzyQkly
+hs_token: FKn1QJ9An7fFk3yjiQ3o4N5rXfTIc5kapwfMugypgvEEPj1GkXx48IEYlaKV6Edf
+sender_localpart: uWy6lQx11fndyiVyyDVQy6QW19WrzcLv
+rate_limited: false
+namespaces:
+    users:
+        - regex: ^@sh-hospitablebot:beeper\.com$
+          exclusive: true
+        - regex: ^@sh-hospitable_.*:beeper\.com$
+          exclusive: true
+de.sorunome.msc2409.push_ephemeral: true
+receive_ephemeral: true
