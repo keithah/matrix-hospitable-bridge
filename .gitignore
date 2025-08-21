@@ -1,0 +1,42 @@
+# Sensitive configuration files
+config.yaml
+config_beeper.yaml
+registration.yaml
+registration_beeper.yaml
+*.db
+*.db-*
+
+# Logs
+logs/
+*.log
+
+# Build artifacts
+mautrix-hospitable
+matrix-hospitable-bridge
+
+# Development files
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go specific
+vendor/
+*.mod.sum
+
+# Backup files
+*.backup*
+*.bak
+
+# Temporary files
+tmp/
+temp/
