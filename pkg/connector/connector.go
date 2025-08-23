@@ -663,7 +663,8 @@ func (hn *HospitableNetworkAPI) convertMessageToBackfill(ctx context.Context, ms
 	
 	// Determine sender based on sender type
 	var sender bridgev2.EventSender
-	if msg.SenderType == "host" || msg.SenderRole == "host" {
+	
+	if hn.isHostMessage(msg) {
 		// Message from host - use double puppeting
 		sender = bridgev2.EventSender{
 			IsFromMe:    true,
@@ -1184,9 +1185,35 @@ func (hn *HospitableNetworkAPI) processReservation(ctx context.Context, res hosp
 	}
 }
 
+// isHostMessage determines if a message is from the property host/owner
+func (hn *HospitableNetworkAPI) isHostMessage(msg *hospitable.Message) bool {
+	// Debug logging to see actual values
+	zerolog.Ctx(context.Background()).Debug().
+		Str("sender_type", msg.SenderType).
+		Str("sender_role", msg.SenderRole).
+		Str("body", msg.Body).
+		Msg("Checking if message is from host")
+	
+	// Primary check: SenderType or SenderRole is "host"
+	if msg.SenderType == "host" || msg.SenderRole == "host" {
+		zerolog.Ctx(context.Background()).Debug().Msg("Message identified as HOST message")
+		return true
+	}
+	
+	zerolog.Ctx(context.Background()).Debug().Msg("Message identified as GUEST message")
+	
+	// TODO: Add more sophisticated logic here, such as:
+	// - Check if sender name matches authenticated user profile
+	// - Platform-specific host detection logic
+	// - Cross-reference with property owner information
+	
+	return false
+}
+
 func (hn *HospitableNetworkAPI) queueMessageEvent(ctx context.Context, portalKey networkid.PortalKey, msg *hospitable.Message, reservationID string, guestName string) {
+
 	// Check if this is a host message that was recently sent from Matrix (to prevent echo)
-	if msg.SenderType == "host" {
+	if hn.isHostMessage(msg) {
 		hn.sentMessagesMu.RLock()
 		if sentTime, exists := hn.sentMessages[msg.Body]; exists {
 			// If message was sent within the last 2 minutes, skip it
@@ -1206,7 +1233,7 @@ func (hn *HospitableNetworkAPI) queueMessageEvent(ctx context.Context, portalKey
 	var senderID networkid.UserID
 	var isFromMe bool
 
-	if msg.SenderType == "host" {
+	if hn.isHostMessage(msg) {
 		// Host message - use double puppeting
 		senderID = networkid.UserID(string(hn.login.UserMXID))
 		isFromMe = true
