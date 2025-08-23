@@ -5,10 +5,12 @@ A Matrix bridge for Hospitable short-term rental management platform, built usin
 ## Features
 
 - **Real-time message sync**: Receive Hospitable guest messages in Matrix
+- **Double puppeting**: Host messages appear as sent by you (not as guest messages)
 - **Property-based rooms**: Separate Matrix rooms for each property
 - **Guest information**: Display actual guest names and avatars
 - **Backfill support**: Retrieve message history when joining rooms
 - **Auto-join rooms**: Automatically join property rooms on sync
+- **Stable websocket**: Reliable connection using bridgev2 framework
 
 ## Requirements
 
@@ -45,6 +47,16 @@ cp config.example.yaml config.yaml
 ```
 
 4. Add the registration file to your Matrix homeserver configuration and restart it
+
+### Beeper Configuration
+
+For Beeper Cloud users, a pre-configured setup is available:
+
+1. Use the provided `config_beeper_new.yaml` for Beeper Cloud
+2. Build debug binary: `go build -tags nocrypto,noimages -o mautrix-hospitable-debug cmd/mautrix-hospitable/main.go`
+3. Run with: `./mautrix-hospitable-debug -c config_beeper_new.yaml`
+
+This configuration includes proper bridgev2 settings and resolved encryption compatibility issues.
 
 ## Usage
 
