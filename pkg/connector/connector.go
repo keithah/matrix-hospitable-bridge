@@ -101,6 +101,15 @@ func (hc *HospitableConnector) Start(ctx context.Context) error {
 			},
 			RequiresLogin: true,
 		},
+		&commands.FullHandler{
+			Func: hc.handleCleanupCommand,
+			Name: "cleanup",
+			Help: commands.HelpMeta{
+				Section:     commands.HelpSectionGeneral,
+				Description: "Delete all Hospitable rooms and reset the bridge",
+			},
+			RequiresLogin: true,
+		},
 	)
 	hc.br.Log.Info().Msg("Custom command handlers ENABLED")
 
@@ -283,6 +292,7 @@ func (hl *HospitableLogin) SubmitUserInput(ctx context.Context, input map[string
 	ul, err := hl.user.NewLogin(ctx, &database.UserLogin{
 		ID:         userLoginID,
 		RemoteName: user.Name,
+		UserMXID:   hl.user.MXID,  // Set UserMXID for double puppeting
 		Metadata: &HospitableUserLoginMetadata{
 			AccessToken: accessToken,
 		},
@@ -654,10 +664,11 @@ func (hn *HospitableNetworkAPI) convertMessageToBackfill(ctx context.Context, ms
 	// Determine sender based on sender type
 	var sender bridgev2.EventSender
 	if msg.SenderType == "host" || msg.SenderRole == "host" {
-		// Message from host - use the login user as sender
+		// Message from host - use double puppeting
 		sender = bridgev2.EventSender{
-			IsFromMe: true,
-			Sender:   networkid.UserID(string(hn.login.UserMXID)),
+			IsFromMe:    true,
+			SenderLogin: hn.login.ID,
+			Sender:      networkid.UserID(string(hn.login.UserMXID)),
 		}
 	} else {
 		// Message from guest - create guest user ID
@@ -862,7 +873,7 @@ func (hn *HospitableNetworkAPI) discoverActiveReservations(ctx context.Context) 
 func (hn *HospitableNetworkAPI) startPeriodicSync(ctx context.Context) {
 	// Much lighter periodic sync - only check for new reservations
 	// Messages will be primarily updated via webhooks
-	ticker := time.NewTicker(30 * time.Minute) // Much less frequent
+	ticker := time.NewTicker(2 * time.Minute) // More frequent polling for real-time feel
 	defer ticker.Stop()
 
 	for {
@@ -1196,7 +1207,7 @@ func (hn *HospitableNetworkAPI) queueMessageEvent(ctx context.Context, portalKey
 	var isFromMe bool
 
 	if msg.SenderType == "host" {
-		// Host message - make it appear as sent by the bridge user (no separate host user)
+		// Host message - use double puppeting
 		senderID = networkid.UserID(string(hn.login.UserMXID))
 		isFromMe = true
 	} else {
@@ -1525,6 +1536,87 @@ func (hc *HospitableConnector) handleRefreshCommand(ce *commands.Event) {
 	}
 
 	ce.Reply("✅ Reservation cache cleared and refresh initiated for all your Hospitable logins.")
+}
+
+// handleCleanupCommand handles the cleanup command
+func (hc *HospitableConnector) handleCleanupCommand(ce *commands.Event) {
+	ce.Reply("🧹 Starting cleanup of all Hospitable rooms...")
+
+	// Get the user's logins
+	logins := ce.User.GetUserLogins()
+	if len(logins) == 0 {
+		ce.Reply("❌ No active logins found. Please login first.")
+		return
+	}
+
+	totalRooms := 0
+	for _, login := range logins {
+		// Get all portals for this login
+		portals, err := hc.br.GetAllPortals(ce.Ctx)
+		if err != nil {
+			hc.br.Log.Error().Err(err).Msg("Failed to get portals for cleanup")
+			ce.Reply("❌ Failed to get rooms for cleanup")
+			return
+		}
+
+		// Filter portals that belong to this login
+		for _, portal := range portals {
+			if portal.Receiver == login.ID {
+				totalRooms++
+				// Delete the portal and its Matrix room
+				err := portal.Delete(ce.Ctx)
+				if err != nil {
+					hc.br.Log.Error().Err(err).
+						Str("portal_id", string(portal.ID)).
+						Msg("Failed to delete portal")
+				} else {
+					hc.br.Log.Info().
+						Str("portal_id", string(portal.ID)).
+						Str("matrix_room", portal.MXID.String()).
+						Msg("Deleted portal and Matrix room")
+				}
+			}
+		}
+	}
+
+	// Clear all cached data
+	for _, login := range logins {
+		if login.Client != nil {
+			if hospitableAPI, ok := login.Client.(*HospitableNetworkAPI); ok {
+				// Clear all caches
+				hospitableAPI.lastMessageTimeMu.Lock()
+				for k := range hospitableAPI.lastMessageTime {
+					delete(hospitableAPI.lastMessageTime, k)
+				}
+				hospitableAPI.lastMessageTimeMu.Unlock()
+
+				hospitableAPI.conversationLastMsgMu.Lock()
+				for k := range hospitableAPI.conversationLastMsgTime {
+					delete(hospitableAPI.conversationLastMsgTime, k)
+				}
+				hospitableAPI.conversationLastMsgMu.Unlock()
+
+				hospitableAPI.propertyNamesMu.Lock()
+				for k := range hospitableAPI.propertyNames {
+					delete(hospitableAPI.propertyNames, k)
+				}
+				hospitableAPI.propertyNamesMu.Unlock()
+
+				hospitableAPI.sentMessagesMu.Lock()
+				for k := range hospitableAPI.sentMessages {
+					delete(hospitableAPI.sentMessages, k)
+				}
+				hospitableAPI.sentMessagesMu.Unlock()
+
+				// Clear guest names cache
+				for k := range hospitableAPI.guestNames {
+					delete(hospitableAPI.guestNames, k)
+				}
+			}
+		}
+	}
+
+	ce.Reply(fmt.Sprintf("✅ Cleanup complete! Deleted %d Hospitable rooms and cleared all caches. Run 'sync' to recreate rooms with fresh data.", totalRooms))
 }
 
 // handleWebhook handles incoming webhooks from Hospitable

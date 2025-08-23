@@ -1,0 +1,11 @@
+id: a8933334-e3eb-4fd5-b227-cdbf74f6b716
+url: websocket
+as_token: hua_EBVgFd9DbOnPokWzHnOhJhQPWZUvPI7zZyCxXmntusd9Y03z476xK_3nzP61
+hs_token: huh_BhAGRqijZpDe9FEC9YXaDoraQ1hVKClZClWzfoYMOl4v2SEFODvHG_DM9if1
+sender_localpart: sh-hospitable-newbot
+rate_limited: false
+namespaces:
+    users:
+        - regex: '@sh-hospitable-new_.+:beeper\.local'
+          exclusive: true
+receive_ephemeral: true
